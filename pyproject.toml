@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovn-logical-flow-convergence-validator"
+version = "1.0.0"
+description = "Deterministic validator for fenced OVN logical-flow generations, port binding migration, ACL updates and partition recovery."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ovn-flow-convergence-validator = "ovn_flow_convergence.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ovn_flow_convergence*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
